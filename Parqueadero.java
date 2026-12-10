@@ -26,10 +26,10 @@ public class Parqueadero {
                     registrarYAsignar();
                     break;
                 case 2:
-                    // Espacio para el metodo del Estudiante 2
+                    mostrarMapa();
                     break;
                 case 3:
-                    // Espacio para el metodo del Estudiante 2
+                    consultarEspacios();
                     break;
                 case 4:
                     // Espacio para el metodo final de conteo
@@ -87,5 +87,31 @@ public class Parqueadero {
         } else {
             System.out.println("Ese espacio ya esta ocupado.");
         }
+    }
+    public static void mostrarMapa() {
+        System.out.println("\n--- MAPA DEL PARQUEADERO (5x5) ---");
+        System.out.println("L = Libre | A = Automovil | M = Motocicleta\n");
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 5; j++) {
+                System.out.print("[" + matriz[i][j] + "] ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void consultarEspacios() {
+        int libres = 0;
+        int ocupados = 0;
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 5; j++) {
+                if (matriz[i][j].equals("L")) {
+                    libres++;
+                } else {
+                    ocupados++;
+                }
+            }
+        }
+        System.out.println("\nEspacios libres: " + libres);
+        System.out.println("Espacios ocupados: " + ocupados);
     }
 }
